@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Bank data is fictional and lives in `src/lib/finance-data.ts`; all analysis and chat intent routing is pure code in `src/lib/finance-agent.ts` (no backend, no AI call) — the MCP/Plaid/Pluggy queries are simulated, so answers stay deterministic and testable.
+- Chat replies are structured blocks (`table`, `bars`, `alerts`) rendered by `src/components/ReplyBlocks.tsx`; add new answer types as a block kind, not as free-form markup.
