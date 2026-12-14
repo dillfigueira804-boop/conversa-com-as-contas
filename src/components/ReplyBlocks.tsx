@@ -53,9 +53,13 @@ export function ReplyBlock({ block }: { block: Block }) {
             {block.footer && (
               <tfoot>
                 <tr className="border-t border-border bg-muted/60 font-semibold">
-                  <td colSpan={block.columns.length - 1} className="px-2 py-2.5 sm:px-4">
+                  <td
+                    colSpan={block.columns.length - 1 - (block.hideOnMobile?.length ?? 0)}
+                    className="px-2 py-2.5 sm:px-4"
+                  >
                     {block.footer[0].text}
                   </td>
+                  {block.hideOnMobile?.map((i) => <td key={i} className="hidden sm:table-cell" />)}
                   <td className={cn("px-2 py-2.5 sm:px-4", toneClass(block.footer[1]))}>
                     {block.footer[1].text}
                   </td>
