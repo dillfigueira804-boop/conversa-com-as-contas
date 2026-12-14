@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 const toneClass = (c: Cell) =>
   cn(
-    c.numeric && "text-right font-mono tabular-nums whitespace-nowrap",
+    c.numeric && "text-right font-mono text-xs tabular-nums whitespace-nowrap sm:text-sm",
     c.tone === "positive" && "text-positive",
     c.tone === "negative" && "text-destructive",
     c.tone === "muted" && "text-muted-foreground",
@@ -18,20 +18,21 @@ const ALERT_STYLE: Record<AlertLevel, { label: string; className: string; Icon: 
 
 export function ReplyBlock({ block }: { block: Block }) {
   if (block.kind === "table") {
+    const hide = (i: number) => (block.hideOnMobile?.includes(i) ? "hidden sm:table-cell" : "");
     return (
       <figure className="overflow-hidden rounded-xl border border-border bg-background/60">
         <figcaption className="border-b border-border px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {block.title}
         </figcaption>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-max text-sm">
+          <table className="w-full text-[13px] sm:text-sm">
             <thead>
               <tr className="text-left text-xs text-muted-foreground">
                 {block.columns.map((col, i) => (
                   <th
                     key={col}
                     scope="col"
-                    className={cn("px-4 py-2 font-medium", i === block.columns.length - 1 && "text-right")}
+                    className={cn("px-2 py-2 font-medium sm:px-4", i === block.columns.length - 1 && "text-right", hide(i))}
                   >
                     {col}
                   </th>
@@ -42,7 +43,7 @@ export function ReplyBlock({ block }: { block: Block }) {
               {block.rows.map((row, r) => (
                 <tr key={r} className="border-t border-border">
                   {row.map((cell, c) => (
-                    <td key={c} className={cn("px-4 py-2.5", toneClass(cell))}>
+                    <td key={c} className={cn("px-2 py-2.5 sm:px-4", toneClass(cell), hide(c))}>
                       {cell.text}
                     </td>
                   ))}
@@ -52,11 +53,12 @@ export function ReplyBlock({ block }: { block: Block }) {
             {block.footer && (
               <tfoot>
                 <tr className="border-t border-border bg-muted/60 font-semibold">
-                  {block.footer.map((cell, c) => (
-                    <td key={c} className={cn("px-4 py-2.5", toneClass(cell))}>
-                      {cell.text}
-                    </td>
-                  ))}
+                  <td colSpan={block.columns.length - 1} className="px-2 py-2.5 sm:px-4">
+                    {block.footer[0].text}
+                  </td>
+                  <td className={cn("px-2 py-2.5 sm:px-4", toneClass(block.footer[1]))}>
+                    {block.footer[1].text}
+                  </td>
                 </tr>
               </tfoot>
             )}

@@ -14,7 +14,7 @@ export type Cell = { text: string; tone?: Tone; numeric?: boolean };
 export type AlertLevel = "alto" | "medio" | "info";
 
 export type Block =
-  | { kind: "table"; title: string; columns: string[]; rows: Cell[][]; footer?: Cell[] }
+  | { kind: "table"; title: string; columns: string[]; rows: Cell[][]; footer?: [Cell, Cell]; hideOnMobile?: number[] }
   | { kind: "bars"; title: string; items: { label: string; value: string; pct: number }[] }
   | { kind: "alerts"; items: { level: AlertLevel; title: string; detail: string }[] };
 
@@ -154,7 +154,8 @@ function balancesBlock(): Block {
         ? { text: `-${formatBRL(a.amount)}`, numeric: true, tone: "negative" as const }
         : money(a.amount),
     ]),
-    footer: [{ text: "Patrimônio líquido" }, { text: "" }, { text: "" }, money(getNetWorth())],
+    footer: [{ text: "Patrimônio líquido" }, money(getNetWorth())],
+    hideOnMobile: [1],
   };
 }
 
@@ -175,12 +176,10 @@ function statementBlock(category?: Category): Block {
       money(t.amount, true),
     ]),
     footer: [
-      { text: `${list.length} ${list.length === 1 ? "lançamento" : "lançamentos"}` },
-      { text: "" },
-      { text: "" },
-      { text: "Total" },
+      { text: `Total · ${list.length} ${list.length === 1 ? "lançamento" : "lançamentos"}` },
       money(sum(list), true),
     ],
+    hideOnMobile: [3],
   };
 }
 
