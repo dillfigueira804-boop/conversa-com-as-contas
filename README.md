@@ -1,26 +1,21 @@
-# Conversa Com As Contas
+# 🏦 Agente Financeiro Open Finance (MCP)
 
-Crie um Web App em português chamado "Agente Financeiro Open Finance (MCP)" com uma interface moderna de chat financeiro. O sistema deve simular a consulta via protocolo MCP (Plaid Sandbox & Pluggy Open Finance) a dados bancários fictícios já pré-carregados na aplicação: 3 contas (Conta Corrente: R$ 4.850,00; Poupança: R$ 12.300,00; Cartão de Crédito: fatura atual de R$ 1.420,50) e 10 transações recentes realistas divididas por categorias (Alimentação, Transporte, Assinaturas, Salário e Lazer). O chat deve responder às perguntas do usuário analisando esses dados, exibindo tabelas formatadas de saldos, extrato por categoria, resumo mensal de gastos e alertas inteligentes (como gastos elevados ou vencimento de fatura), além de incluir botões de perguntas rápidas sugeridas na tela.
+Projeto prático desenvolvido para o desafio da **DIO**, demonstrando o conceito de **Model Context Protocol (MCP)** aplicado a um agente financeiro conectado ao ecossistema de Open Finance (**Plaid Sandbox** e **Pluggy**).
 
-This project was built with [Lovable](https://lovable.dev).
+## 🔗 Acesso ao Projeto Publicado
+* **Web App (Lovable):** [https://conversa-com-as-contas.lovable.app](https://conversa-com-as-contas.lovable.app)
 
-**Live app**: https://conversa-com-as-contas.lovable.app
+## ⚙️ Funcionalidades
+* **Conexão via MCP (Simulação Sandbox):** Integração conceitual com servidores MCP financeiros (`Plaid Sandbox` e `Pluggy Open Finance`).
+* **Consulta de Contas e Saldos:** Visualização consolidada de Conta Corrente, Poupança e Fatura de Cartão de Crédito.
+* **Análise Inteligente via Chat:** Respostas interativas com tabelas de saldos, extrato categorizado (Alimentação, Transporte, Assinaturas, Salário e Lazer), resumo mensal de gastos e alertas financeiros.
+* **Perguntas Rápidas:** Atalhos sugeridos na interface para consultas imediatas.
 
-## Build with Lovable
+## 🖼️ Demonstração da Aplicação
+<img width="1920" height="1080" alt="Captura de tela 2026-12-14 115549" src="https://github.com/user-attachments/assets/63acc006-76df-4449-93c0-76f6261cfb2e" />
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0303944d-dfbe-44d0-b65f-901fa9cfec50).
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## 🛠️ Tecnologias Utilizadas
+* **Lovable** (Geração da interface Web e lógica do Chat Financeiro)
+* **Model Context Protocol (MCP)** (Arquitetura de integração Plaid Sandbox & Pluggy)
+* **GitHub** (Versionamento e hospedagem do código-fonte)
